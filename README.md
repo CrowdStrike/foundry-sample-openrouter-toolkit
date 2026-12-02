@@ -13,6 +13,10 @@ This app is one of several App Templates included in Foundry that you can use to
 
 The OpenRouter Toolkit brings the power of various AI models directly into your CrowdStrike workflow, allowing security professionals to leverage advanced language models for threat analysis, indicator investigation, and general security research without leaving the platform.
 
+The extension appears in the details panel of a Falcon Next-Gen SIEM case:
+
+[![The OpenRouter Toolkit extension in a Next-Gen SIEM case, with a query, the model selector, and the online search option](app_docs/openrouter-toolkit-extension.png)](app_docs/openrouter-toolkit-extension.png)
+
 ## Prerequisites
 
 * The Foundry CLI (instructions below).

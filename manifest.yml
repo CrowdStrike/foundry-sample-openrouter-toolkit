@@ -108,3 +108,5 @@ lookup_files: []
 docs:
   path: app_docs
   entrypoint: README.md
+  links:
+    - openrouter-toolkit-extension.png

@@ -53,6 +53,8 @@ The OpenRouter Toolkit brings the power of various AI models directly into your 
 
 3. **Enter Your Query**: Type your question or analysis request in the query field
 
+   ![The OpenRouter Toolkit extension in a Next-Gen SIEM case, with a query, the model selector, and the online search option](openrouter-toolkit-extension.png)
+
 4. **Configure Settings**:
    - **Model**: Select your preferred AI model based on task requirements
    - **Temperature**: Adjust response creativity (0.1 for focused, 0.7+ for creative)
