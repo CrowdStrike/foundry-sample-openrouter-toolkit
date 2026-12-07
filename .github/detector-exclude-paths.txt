@@ -22,6 +22,9 @@ ui/extensions/openrouter-toolkit-ui/dist/vendor-react-mpb9y56urgc.js.gz
 ui/extensions/openrouter-toolkit-ui/dist/vendor-react-msneo2y20t4.js
 ui/extensions/openrouter-toolkit-ui/dist/vendor-react-msneo2y20t4.js.br
 ui/extensions/openrouter-toolkit-ui/dist/vendor-react-msneo2y20t4.js.gz
+ui/extensions/openrouter-toolkit-ui/dist/vendor-react-mxdspwgirsz.js
+ui/extensions/openrouter-toolkit-ui/dist/vendor-react-mxdspwgirsz.js.br
+ui/extensions/openrouter-toolkit-ui/dist/vendor-react-mxdspwgirsz.js.gz
 ui/extensions/openrouter-toolkit-ui/dist/vendor-shoelace-mczbkjav2fy.js
 ui/extensions/openrouter-toolkit-ui/dist/vendor-shoelace-mczbkjav2fy.js.br
 ui/extensions/openrouter-toolkit-ui/dist/vendor-shoelace-mczbkjav2fy.js.gz
@@ -66,3 +69,6 @@ ui/extensions/openrouter-toolkit-ui/dist/vendor-shoelace-mqzd1rwp0ib.js.gz
 ui/extensions/openrouter-toolkit-ui/dist/vendor-shoelace-msneo2y20t4.js
 ui/extensions/openrouter-toolkit-ui/dist/vendor-shoelace-msneo2y20t4.js.br
 ui/extensions/openrouter-toolkit-ui/dist/vendor-shoelace-msneo2y20t4.js.gz
+ui/extensions/openrouter-toolkit-ui/dist/vendor-shoelace-mxdspwgirsz.js
+ui/extensions/openrouter-toolkit-ui/dist/vendor-shoelace-mxdspwgirsz.js.br
+ui/extensions/openrouter-toolkit-ui/dist/vendor-shoelace-mxdspwgirsz.js.gz
