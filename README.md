@@ -98,11 +98,11 @@ Next, go to **Foundry** > **App catalog**, find your app, and install it. Go to 
 
 ## About this sample app
 
-A CrowdStrike Foundry extension that provides seamless integration with OpenRouter's API, enabling access to multiple Large Language Model providers through a unified interface within the CrowdStrike security platform.
+A Falcon Foundry extension that provides seamless integration with OpenRouter's API, enabling access to multiple Large Language Model providers through a unified interface within the CrowdStrike security platform.
 
 **Key Benefits:**
 - **Multi-Model Access**: Choose from OpenAI, Anthropic, Meta, Google, and other leading AI providers
-- **Foundry Integration**: Embedded directly in the CrowdStrike NGSIEM workbench
+- **Foundry Integration**: Embedded directly in the Falcon Next-Gen SIEM incident workbench
 - **Context Awareness**: Automatically incorporates incident data for enhanced analysis
 - **Flexible Configuration**: Customizable model selection, temperature, and provider preferences
 
@@ -144,7 +144,7 @@ See the [E2E README](e2e/README.md) for detailed testing instructions, test scen
 
 E2E tests run automatically in GitHub Actions on pushes and pull requests to verify:
 - Extension installation and discovery
-- UI rendering in the NGSIEM workbench socket
+- UI rendering in the Falcon Next-Gen SIEM incident workbench socket
 - Form interactions and error handling
 
 ## Foundry resources
