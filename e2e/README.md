@@ -8,7 +8,7 @@ End-to-end tests for the OpenRouter Toolkit Foundry extension using Playwright.
 - Extension renders in `ngsiem.workbench.details` socket
 - UI components load properly within iframe
 - Query form elements are present and functional
-- Submitting a query runs the OpenRouter Toolkit Query workflow and the extension shows its result. The installer sets a placeholder OpenRouter API key, so the result is normally a failure reported by OpenRouter rather than a model answer.
+- Submitting a query starts the OpenRouter Toolkit Query workflow and the extension reads back a completed execution. The installer sets a placeholder OpenRouter API key, so the test checks the workflow API responses rather than the model's answer.
 
 ## Setup
 

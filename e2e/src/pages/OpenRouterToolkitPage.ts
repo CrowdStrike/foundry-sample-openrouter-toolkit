@@ -116,16 +116,28 @@ export class OpenRouterToolkitPage extends SocketNavigationPage {
     }, 'Test basic query interaction');
   }
 
-  // Waits for the result of the OpenRouter Toolkit Query workflow the extension started. The installer sets a
-  // placeholder OpenRouter API key, so the workflow usually ends with a failure from OpenRouter, and a real key
-  // shows the model's answer. Either one means the workflow ran and its result was read. A denied execute call
-  // shows "Error: ..." and a denied results call ends in a timeout, so both fail this check.
-  async verifyWorkflowResult(): Promise<void> {
+  // Submits a query and checks the two workflow calls the extension makes: starting the OpenRouter Toolkit Query
+  // workflow and reading its result. The installer sets a placeholder OpenRouter API key, so the answer itself is
+  // empty and the panel can't tell a finished run from a denied one. The API responses can.
+  async runQueryWorkflow(): Promise<void> {
     return this.withTiming(async () => {
-      const iframe: FrameLocator = this.page.frameLocator('iframe[name="portal"]');
-      const result = iframe.getByTestId('response-content')
-        .or(iframe.getByText(/^Workflow execution failed/));
-      await expect(result.first()).toBeVisible({ timeout: 90000 });
-    }, 'Verify workflow result');
+      const executed = this.page.waitForResponse(
+        (resp) => resp.url().includes('/workflows/entities/execute/v1') && resp.request().method() === 'POST',
+        { timeout: 30000 }
+      );
+      const completed = this.page.waitForResponse(
+        async (resp) => {
+          if (!resp.url().includes('/workflows/entities/execution-results/v1') || resp.status() !== 200) return false;
+          const body = await resp.json().catch(() => null);
+          return body?.resources?.[0]?.status === 'Completed';
+        },
+        { timeout: 90000 }
+      );
+
+      await this.testBasicQueryInteraction();
+
+      expect((await executed).status()).toBe(200);
+      await completed;
+    }, 'Run query workflow');
   }
 }

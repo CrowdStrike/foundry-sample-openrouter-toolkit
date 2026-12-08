@@ -35,8 +35,7 @@ test.describe('OpenRouter Toolkit Extension E2E Tests', () => {
       test.setTimeout(180000);
       await openRouterToolkitPage.navigateToNGSIEMCaseExtension();
       await openRouterToolkitPage.verifyExtensionRenders();
-      await openRouterToolkitPage.testBasicQueryInteraction();
-      await openRouterToolkitPage.verifyWorkflowResult();
+      await openRouterToolkitPage.runQueryWorkflow();
     });
   });
 
