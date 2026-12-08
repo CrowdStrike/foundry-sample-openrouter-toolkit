@@ -108,6 +108,21 @@ A CrowdStrike Foundry extension that provides seamless integration with OpenRout
 
 See this sample's [App docs README](app_docs/README.md) for more information.
 
+## Testing LLM models
+
+`tools/test_llm_models.py` is a maintainer script that sends the workflow's SOC Analyst Assistant prompt to a list of OpenRouter models, up to 16 at a time, and compares how they respond. It needs Python 3.14+, the `requests` library, and an OpenRouter API key.
+
+```shell
+pip install requests
+cd tools
+python test_llm_models.py --api-key YOUR_OPENROUTER_API_KEY
+python test_llm_models.py --api-key YOUR_OPENROUTER_API_KEY --input "192.168.1.1"
+```
+
+By default it tests a built-in fallback list of models with the input `4rr443.servicevnow.com`. Add `--update-models` to fetch the current model list from OpenRouter instead, filtered by `--max-price` (per 1K tokens, default `0.5`) and `--min-context` (default `8000`). Use `--save-models <file>` with `--update-models` to save that list, and `--load-models <file>` to reuse it later.
+
+Each run writes response times, token counts, full responses, and success or failure for every model to `llm_test_results_YYYYMMDD_HHMMSS.json` in the current directory. Run `python test_llm_models.py --analyze <results-file>` to summarize a results file without an API key. The script disables SSL verification for its OpenRouter requests.
+
 ## E2E Testing
 
 This project includes end-to-end tests using Playwright to verify the extension installs and renders correctly in the Foundry platform.
