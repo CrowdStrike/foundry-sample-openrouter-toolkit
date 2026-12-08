@@ -41,9 +41,12 @@ The OpenRouter Toolkit brings the power of various AI models directly into your 
 ## Getting Started
 
 ### Prerequisites
-- CrowdStrike Falcon platform access
-- NGSIEM workbench permissions
-- OpenRouter Toolkit installed by platform administrator
+
+- **Falcon Foundry, Falcon Insight, Falcon Next-Gen SIEM, or Charlotte Agentic SOAR.** Any one of these [lets you install Foundry apps](https://docs.crowdstrike.com/access?ft:originId=y3b1305d). The base [execution entitlement tier](https://docs.crowdstrike.com/access?ft:originId=oe5fed33) includes 10,000 action executions a month.
+- **Falcon Next-Gen SIEM.** The toolkit appears in the details panel of the Falcon Next-Gen SIEM incident workbench, so you need access to Falcon Next-Gen SIEM incidents to use it.
+- **An OpenRouter account and API key.** The installer enters the API key when installing the app. Requests go to `https://openrouter.ai/api/v1`, and OpenRouter bills your account for the models you use.
+- **Scopes.** The app asks for `api-integrations:read` and `api-integrations:write` so its function can call the OpenRouter API integration, `workflow:read` and `workflow:write` so the extension can run the **OpenRouter Toolkit Query** workflow and read its results, and `incidents:read` and `incidents:write` for the incident workbench it runs in. It needs no API client.
+- **Roles.** Installing needs App User, App Developer, or Falcon Administrator, so a platform administrator usually installs it. The app defines no roles of its own, so anyone in your CID who can open an incident in the workbench can use the toolkit.
 
 ### Basic Usage
 
