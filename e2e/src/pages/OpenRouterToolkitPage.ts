@@ -115,4 +115,29 @@ export class OpenRouterToolkitPage extends SocketNavigationPage {
       await submitButton.click({ force: true });
     }, 'Test basic query interaction');
   }
+
+  // Submits a query and checks the two workflow calls the extension makes: starting the OpenRouter Toolkit Query
+  // workflow and reading its result. The installer sets a placeholder OpenRouter API key, so the answer itself is
+  // empty and the panel can't tell a finished run from a denied one. The API responses can.
+  async runQueryWorkflow(): Promise<void> {
+    return this.withTiming(async () => {
+      const executed = this.page.waitForResponse(
+        (resp) => resp.url().includes('/workflows/entities/execute/v1') && resp.request().method() === 'POST',
+        { timeout: 30000 }
+      );
+      const completed = this.page.waitForResponse(
+        async (resp) => {
+          if (!resp.url().includes('/workflows/entities/execution-results/v1') || resp.status() !== 200) return false;
+          const body = await resp.json().catch(() => null);
+          return body?.resources?.[0]?.status === 'Completed';
+        },
+        { timeout: 90000 }
+      );
+
+      await this.testBasicQueryInteraction();
+
+      expect((await executed).status()).toBe(200);
+      await completed;
+    }, 'Run query workflow');
+  }
 }

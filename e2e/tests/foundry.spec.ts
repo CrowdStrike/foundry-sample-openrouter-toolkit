@@ -30,6 +30,13 @@ test.describe('OpenRouter Toolkit Extension E2E Tests', () => {
       await openRouterToolkitPage.verifyExtensionRenders();
       await openRouterToolkitPage.testBasicQueryInteraction();
     });
+
+    test('should run the query workflow and show its result', async ({ openRouterToolkitPage }) => {
+      test.setTimeout(180000);
+      await openRouterToolkitPage.navigateToNGSIEMCaseExtension();
+      await openRouterToolkitPage.verifyExtensionRenders();
+      await openRouterToolkitPage.runQueryWorkflow();
+    });
   });
 
   test.describe('Extension UI Content', () => {
