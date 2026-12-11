@@ -4,7 +4,7 @@ End-to-end tests for the OpenRouter Toolkit Foundry extension using Playwright.
 
 ## What is Tested
 
-- Extension installation and accessibility from NGSIEM Workbench
+- Extension installation and accessibility from the Falcon Next-Gen SIEM incident workbench
 - Extension renders in `ngsiem.workbench.details` socket
 - UI components load properly within iframe
 - Query form elements are present and functional
@@ -66,4 +66,4 @@ E2E tests run automatically on push to `main` and pull requests. The CI workflow
 
 ### Extension Not Rendering
 - Verify app is properly deployed
-- Check you're navigating to an actual NGSIEM incident
+- Check you're navigating to an actual Falcon Next-Gen SIEM incident

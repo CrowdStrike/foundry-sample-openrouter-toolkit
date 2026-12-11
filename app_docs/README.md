@@ -1,6 +1,6 @@
 # OpenRouter Toolkit
 
-A CrowdStrike Foundry extension that provides seamless integration with OpenRouter's API, enabling access to multiple Large Language Model providers through a unified interface within the CrowdStrike security platform.
+A Falcon Foundry extension that provides seamless integration with OpenRouter's API, enabling access to multiple Large Language Model providers through a unified interface within the CrowdStrike security platform.
 
 ## Overview
 
@@ -8,7 +8,7 @@ The OpenRouter Toolkit brings the power of various AI models directly into your 
 
 **Key Benefits:**
 - **Multi-Model Access**: Choose from OpenAI, Anthropic, Meta, Google, and other leading AI providers
-- **Foundry Integration**: Embedded directly in the CrowdStrike NGSIEM workbench
+- **Foundry Integration**: Embedded directly in the Falcon Next-Gen SIEM incident workbench
 - **Context Awareness**: Automatically incorporates incident data for enhanced analysis
 - **Flexible Configuration**: Customizable model selection, temperature, and provider preferences
 
@@ -50,7 +50,7 @@ The OpenRouter Toolkit brings the power of various AI models directly into your 
 
 ### Basic Usage
 
-1. **Access the Toolkit**: Navigate to an incident in the NGSIEM workbench and locate the OpenRouter Toolkit in the details panel
+1. **Access the Toolkit**: Navigate to an incident in the Falcon Next-Gen SIEM incident workbench and locate the OpenRouter Toolkit in the details panel
 
 2. **Select Context** (Optional): Choose from automatically detected incident entities like domains, IPs, or file hashes for context-aware analysis
 
@@ -109,9 +109,9 @@ Users can configure default settings including preferred models, temperature ran
 ## Integration Details
 
 ### **CrowdStrike Platform Integration**
-- **NGSIEM Workbench**: Embedded in incident details panel
+- **Falcon Next-Gen SIEM Workbench**: Embedded in incident details panel
 - **Context Access**: Automatic extraction of incident entities and metadata
-- **Workflow Compatible**: Integrates with CrowdStrike Fusion SOAR workflows
+- **Workflow Compatible**: Integrates with Falcon Fusion workflows
 - **Role-Based Access**: Respects existing CrowdStrike permission structures
 
 ### **OpenRouter API Integration**
